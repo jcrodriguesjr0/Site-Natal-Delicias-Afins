@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delícias & Afins - Catálogo de Natal</title>
+
+    <!-- Favicon (Logo na aba do navegador) -->
+    <link rel="icon" href="https://lh3.googleusercontent.com/d/17nWdon_K36TC3Neo_3FCDLINxDSGlK0G" type="image/x-icon">
+
+    <!-- =========================================
+         DEPENDÊNCIAS & ESTILOS
+    ========================================== -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Configuração Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'natal-bg': '#FFF8E7',
+                        'natal-red': '#8B0000',
+                        'natal-gold': '#DAA520',
+                        'natal-text': '#4A4A4A',
+                    },
+                    fontFamily: {
+                        'serif': ['"Playfair Display"', 'serif'],
+                        'sans': ['"Lato"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFF8E7;
+            /* Background de Neve */
+            background-image: url('https://lh3.googleusercontent.com/d/1qcJ5FPjRAM4-cwal4PWnYzuzhbuQlzqc');
+            background-size: auto;
+            background-repeat: repeat;
+            background-attachment: fixed;
+        }
+        .card-shadow { 
+            box-shadow: 0 10px 15px -3px rgba(139, 0, 0, 0.1), 0 4px 6px -2px rgba(139, 0, 0, 0.05); 
+        }
+        .smooth-scroll { 
+            scroll-behavior: smooth; 
+        }
+        .section-anchor { 
+            scroll-margin-top: 140px; 
+        }
+        .carousel-slide { 
+            transition: opacity 0.7s ease-in-out; 
+        }
+    </style>
+</head>
+<body class="font-sans text-natal-text smooth-scroll">
+
+    <!-- =========================================
+         CABEÇALHO
+    ========================================== -->
+    <header class="bg-natal-red text-white py-4 sticky top-0 z-50 shadow-lg border-b-4 border-natal-gold">
+        <div class="container mx-auto px-4 flex justify-between items-center gap-4">
+            
+            <!-- Identidade Visual -->
+            <div class="flex-1 md:flex-none text-left flex items-center gap-3">
+                <img 
+                    src="https://lh3.googleusercontent.com/d/17nWdon_K36TC3Neo_3FCDLINxDSGlK0G" 
+                    alt="Logo Delícias & Afins" 
+                    class="h-24 w-24 rounded-full object-cover shadow-md border-2 border-natal-gold bg-white"
+                >
+                <h1 class="font-serif text-2xl font-bold tracking-wide italic text-natal-gold leading-tight">Delícias<br>& Afins</h1>
+            </div>
+
+            <!-- Botão WhatsApp (Header) -->
+            <a href="https://wa.me/5551991278482" target="_blank" class="flex items-center gap-2 bg-white text-natal-red px-4 py-2 rounded-full font-bold hover:bg-natal-gold hover:text-white transition text-sm shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 6.45 17.5 2 12.04 2ZM12.05 20.15C10.6 20.15 9.21 19.74 8.03 19.03L7.75 18.87L4.68 19.68L5.5 16.65L5.2 16.18C4.43 14.95 4.02 13.47 4.02 11.91C4.02 7.5 7.62 3.9 12.05 3.9C16.47 3.9 20.06 7.49 20.06 11.91C20.06 16.33 16.47 20.15 12.05 20.15ZM16.45 14.38C16.22 14.26 15.09 13.7 14.87 13.62C14.66 13.55 14.51 13.51 14.36 13.73C14.21 13.95 13.79 14.46 13.66 14.61C13.53 14.76 13.41 14.78 13.18 14.66C12.95 14.55 12.21 14.3 11.33 13.52C10.65 12.91 10.19 12.16 10.06 11.94C9.94 11.71 10.05 11.59 10.17 11.48C10.27 11.37 10.39 11.2 10.51 11.06C10.63 10.93 10.67 10.82 10.75 10.66C10.83 10.51 10.78 10.38 10.73 10.27C10.67 10.15 10.23 9.06 10.04 8.62C9.86 8.19 9.68 8.24 9.55 8.24L9.13 8.24C8.98 8.24 8.74 8.3 8.53 8.53C8.32 8.76 7.73 9.31 7.73 10.44C7.73 11.56 8.55 12.65 8.66 12.8C8.78 12.95 10.26 15.24 12.52 16.22C14.05 16.88 14.64 16.75 15.38 16.64C16.21 16.52 17.24 15.97 17.45 15.37C17.66 14.77 17.66 14.26 17.6 14.16C17.53 14.05 17.38 14 17.15 13.89L16.45 14.38Z"/>
+                </svg>
+                <span class="hidden md:inline">(51) 99127.8482</span>
+                <span class="md:hidden">WhatsApp</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- =========================================
+         BANNER HERO
+    ========================================== -->
+    <section class="relative py-12 md:py-16 text-center px-4">
+        <div class="max-w-4xl mx-auto">
+            <span class="text-natal-red font-bold tracking-widest uppercase text-sm mb-2 block">Cardápio 2025</span>
+            <h2 class="font-serif text-5xl md:text-6xl text-natal-red mb-6 relative inline-block">
+                <span class="relative z-10">Menu de Natal</span>
+                <span class="absolute -top-6 -right-8 text-4xl text-natal-gold opacity-50">❄</span>
+            </h2>
+            
+            <!-- Navegação Rápida -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-2xl mx-auto">
+                <a href="#panetones" class="bg-white border border-natal-red/20 text-natal-red py-3 rounded-lg shadow hover:shadow-md transition font-bold text-sm flex flex-col items-center gap-1">
+                    <img src="https://lh3.googleusercontent.com/d/1fWgP2_QcVrkTnwSA7xZfIsUg4WE_lbHu=w200-h200-c" class="w-8 h-8 object-cover rounded-full shadow-sm border border-natal-gold" alt="Ícone Panetones">
+                    Panetones
+                </a>
+                <a href="#biscoitos" class="bg-white border border-natal-red/20 text-natal-red py-3 rounded-lg shadow hover:shadow-md transition font-bold text-sm flex flex-col items-center gap-1">
+                    <img src="https://lh3.googleusercontent.com/d/1mzfgPrYxotC4RdumcLYlPY-oN17eHRMw=w200-h200-c" class="w-8 h-8 object-cover rounded-full shadow-sm border border-natal-gold" alt="Ícone Biscoitos">
+                    Biscoitos
+                </a>
+                <a href="#bolos" class="bg-white border border-natal-red/20 text-natal-red py-3 rounded-lg shadow hover:shadow-md transition font-bold text-sm flex flex-col items-center gap-1">
+                    <img src="https://lh3.googleusercontent.com/d/1FhuduLDenUVCAcxHjV-k03fHt7RZkcpQ=w200-h200-c" class="w-8 h-8 object-cover rounded-full shadow-sm border border-natal-gold" alt="Ícone Bolos">
+                    Bolos
+                </a>
+                <a href="#trufas" class="bg-white border border-natal-red/20 text-natal-red py-3 rounded-lg shadow hover:shadow-md transition font-bold text-sm flex flex-col items-center gap-1">
+                    <img src="https://lh3.googleusercontent.com/d/19YOXaBiY6wl3A2AUz1fOCAAiauepXHR6=w200-h200-c" class="w-8 h-8 object-cover rounded-full shadow-sm border border-natal-gold" alt="Ícone Trufas">
+                    Trufas
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         CONTEÚDO PRINCIPAL
+    ========================================== -->
+    <main class="container mx-auto px-4 pb-20 space-y-16">
+        
+        <!-- 1. SEÇÃO: PANETONES -->
+        <div id="panetones" class="section-anchor">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="h-px bg-natal-red flex-1 opacity-30"></div>
+                <h3 class="text-3xl font-serif text-natal-red font-bold text-center uppercase tracking-wider">Panetones</h3>
+                <div class="h-px bg-natal-red flex-1 opacity-30"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                
+                <!-- Card 1: Panetone Tradicional -->
+                <div class="bg-white rounded-2xl overflow-hidden card-shadow border border-orange-100 group flex flex-col">
+                    <!-- Carrossel Expandido (h-80 mobile, h-96 desktop) -->
+                    <div class="relative h-80 md:h-96 w-full bg-gray-100" id="carousel-panetone-trad">
+                        <div class="carousel-slide absolute inset-0 opacity-100"><img src="https://lh3.googleusercontent.com/d/1fWgP2_QcVrkTnwSA7xZfIsUg4WE_lbHu" class="w-full h-full object-cover" alt="Tradicional 1"></div>
+                        <div class="carousel-slide absolute inset-0 opacity-0"><img src="https://lh3.googleusercontent.com/d/1JGyoASbDTqPLCoKzOcfsL1HZME4eEzhR" class="w-full h-full object-cover" alt="Tradicional 2"></div>
+                        <div class="carousel-slide absolute inset-0 opacity-0"><img src="https://lh3.googleusercontent.com/d/1YzJ9mP8SgGVYG7fArwqgfI5FuZg6ZeVr" class="w-full h-full object-cover" alt="Tradicional 3"></div>
+                        
+                        <button onclick="mudarSlide('carousel-panetone-trad', -1)" class="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-natal-red p-2 rounded-full shadow-lg z-10 transition"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg></button>
+                        <button onclick="mudarSlide('carousel-panetone-trad', 1)" class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-natal-red p-2 rounded-full shadow-lg z-10 transition"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg></button>
+                        <div class="absolute top-4 right-4 bg-natal-gold text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide z-10 shadow-sm">Clássico</div>
+                    </div>
+                    
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h4 class="font-serif text-2xl text-natal-red mb-2">Tradicional ou Chocotone</h4>
+                        <p class="text-gray-500 text-sm mb-4 flex-1">Massa fofinha com frutas cristalizadas ou gotas de chocolate nobre.</p>
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between items-center border-b border-dashed border-orange-200 pb-2"><span class="font-bold text-gray-700">Pequeno (250g)</span><span class="font-serif text-xl text-natal-red font-bold">R$ 15</span></div>
+                            <div class="flex justify-between items-center"><span class="font-bold text-gray-700">Grande (500g)</span><span class="font-serif text-xl text-natal-red font-bold">R$ 25</span></div>
+                        </div>
+                        <button onclick="pedirWhatsapp('Panetone Tradicional')" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-bold whatsapp-btn flex justify-center items-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 6.45 17.5 2 12.04 2ZM12.05 20.15C10.6 20.15 9.21 19.74 8.03 19.03L7.75 18.87L4.68 19.68L5.5 16.65L5.2 16.18C4.43 14.95 4.02 13.47 4.02 11.91C4.02 7.5 7.62 3.9 12.05 3.9C16.47 3.9 20.06 7.49 20.06 11.91C20.06 16.33 16.47 20.15 12.05 20.15ZM16.45 14.38C16.22 14.26 15.09 13.7 14.87 13.62C14.66 13.55 14.51 13.51 14.36 13.73C14.21 13.95 13.79 14.46 13.66 14.61C13.53 14.76 13.41 14.78 13.18 14.66C12.95 14.55 12.21 14.3 11.33 13.52C10.65 12.91 10.19 12.16 10.06 11.94C9.94 11.71 10.05 11.59 10.17 11.48C10.27 11.37 10.39 11.2 10.51 11.06C10.63 10.93 10.67 10.82 10.75 10.66C10.83 10.51 10.78 10.38 10.73 10.27C10.67 10.15 10.23 9.06 10.04 8.62C9.86 8.19 9.68 8.24 9.55 8.24L9.13 8.24C8.98 8.24 8.74 8.3 8.53 8.53C8.32 8.76 7.73 9.31 7.73 10.44C7.73 11.56 8.55 12.65 8.66 12.8C8.78 12.95 10.26 15.24 12.52 16.22C14.05 16.88 14.64 16.75 15.38 16.64C16.21 16.52 17.24 15.97 17.45 15.37C17.66 14.77 17.66 14.26 17.6 14.16C17.53 14.05 17.38 14 17.15 13.89L16.45 14.38Z"/></svg>
+                            Peça pelo WhatsApp
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2: Panetone Trufado -->
+                <div class="bg-white rounded-2xl overflow-hidden card-shadow border border-orange-100 group flex flex-col">
+                    <div class="relative h-80 md:h-96 w-full bg-gray-100" id="carousel-panetone-truf">
+                        <div class="carousel-slide absolute inset-0 opacity-100"><img src="https://lh3.googleusercontent.com/d/1_gswrBp3b1CrBFQ7O3_ZuZZfV4LwG0wS" class="w-full h-full object-cover" alt="Trufado 1"></div>
+                        <div class="carousel-slide absolute inset-0 opacity-0"><img src="https://lh3.googleusercontent.com/d/1BYLbG7yTVWVTRqYnL2J941tplF33LLz5" class="w-full h-full object-cover" alt="Trufado 2"></div>
+                        <div class="carousel-slide absolute inset-0 opacity-0"><img src="https://lh3.googleusercontent.com/d/1ggXG_gh43lUb_t6ddI-wtrRbTMx0a7oe" class="w-full h-full object-cover" alt="Trufado 3"></div>
+                        
+                        <button onclick="mudarSlide('carousel-panetone-truf', -1)" class="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-natal-red p-2 rounded-full shadow-lg z-10 transition"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg></button>
+                        <button onclick="mudarSlide('carousel-panetone-truf', 1)" class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-natal-red p-2 rounded-full shadow-lg z-10 transition"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg></button>
+                        <div class="absolute top-4 right-4 bg-natal-red text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide z-10 shadow-sm">Premium</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h4 class="font-serif text-2xl text-natal-red mb-2">Linha Trufada (800g)</h4>
+                        <p class="text-gray-500 text-sm mb-4 flex-1">Super recheados e cobertos com chocolate.</p>
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between items-start border-b border-dashed border-orange-200 pb-2">
+                                <div class="text-sm"><span class="font-bold text-gray-700 block">Sabores Clássicos</span></div>
+                                <span class="font-serif text-xl text-natal-red font-bold">R$ 40</span>
+                            </div>
+                            <div class="flex justify-between items-center"><span class="font-bold text-gray-700">Pistache</span><span class="font-serif text-xl text-natal-red font-bold">R$ 45</span></div>
+                        </div>
+                        <button onclick="pedirWhatsapp('Panetone Trufado')" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-bold whatsapp-btn flex justify-center items-center gap-2"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 6.45 17.5 2 12.04 2ZM12.05 20.15C10.6 20.15 9.21 19.74 8.03 19.03L7.75 18.87L4.68 19.68L5.5 16.65L5.2 16.18C4.43 14.95 4.02 13.47 4.02 11.91C4.02 7.5 7.62 3.9 12.05 3.9C16.47 3.9 20.06 7.49 20.06 11.91C20.06 16.33 16.47 20.15 12.05 20.15ZM16.45 14.38C16.22 14.26 15.09 13.7 14.87 13.62C14.66 13.55 14.51 13.51 14.36 13.73C14.21 13.95 13.79 14.46 13.66 14.61C13.53 14.76 13.41 14.78 13.18 14.66C12.95 14.55 12.21 14.3 11.33 13.52C10.65 12.91 10.19 12.16 10.06 11.94C9.94 11.71 10.05 11.59 10.17 11.48C10.27 11.37 10.39 11.2 10.51 11.06C10.63 10.93 10.67 10.82 10.75 10.66C10.83 10.51 10.78 10.38 10.73 10.27C10.67 10.15 10.23 9.06 10.04 8.62C9.86 8.19 9.68 8.24 9.55 8.24L9.13 8.24C8.98 8.24 8.74 8.3 8.53 8.53C8.32 8.76 7.73 9.31 7.73 10.44C7.73 11.56 8.55 12.65 8.66 12.8C8.78 12.95 10.26 15.24 12.52 16.22C14.05 16.88 14.64 16.75 15.38 16.64C16.21 16.52 17.24 15.97 17.45 15.37C17.66 14.77 17.66 14.26 17.6 14.16C17.53 14.05 17.38 14 17.15 13.89L16.45 14.38Z"/></svg>Peça pelo WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. SEÇÃO: BISCOITOS -->
+        <div id="biscoitos" class="section-anchor">
+             <div class="flex items-center gap-4 mb-8"><div class="h-px bg-natal-red flex-1 opacity-30"></div><h3 class="text-3xl font-serif text-natal-red font-bold text-center uppercase tracking-wider">Biscoitos Artesanais</h3><div class="h-px bg-natal-red flex-1 opacity-30"></div></div>
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                
+                <!-- Card 3: Pacotes de Biscoito -->
+                <div class="flex flex-col bg-white rounded-xl card-shadow overflow-hidden border border-orange-100">
+                    <div class="relative h-80 md:h-96 w-full bg-gray-100" id="carousel-biscoito-pacote">
+                        <div class="carousel-slide absolute inset-0 opacity-100"><img src="https://lh3.googleusercontent.com/d/1mzfgPrYxotC4RdumcLYlPY-oN17eHRMw" class="w-full h-full object-cover" alt="Pacote 1"></div>
+                        <div class="carousel-slide absolute inset-0 opacity-0"><img src="https://lh3.googleusercontent.com/d/1rb8pZwvaXfx-X4ePB49Dhb6SUfj59OKu" class="w-full h-full object-cover" alt="Pacote 2"></div>
+                        <div class="carousel-slide absolute inset-0 opacity-0"><img src="https://lh3.googleusercontent.com/d/1mzfgPrYxotC4RdumcLYlPY-oN17eHRMw" class="w-full h-full object-cover" alt="Pacote 3"></div>
+                        <button onclick="mudarSlide('carousel-biscoito-pacote', -1)" class="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-natal-red p-2 rounded-full shadow-lg z-10 transition"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg></button>
+                        <button onclick="mudarSlide('carousel-biscoito-pacote', 1)" class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-natal-red p-2 rounded-full shadow-lg z-10 transition"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg></button>
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <h4 class="font-serif text-xl text-natal-red font-bold mb-2">Pacotes para Presente</h4>
+                        <p class="text-xs text-gray-500 mb-4 flex-1">Biscoitos amanteigados decorados.</p>
+                        <ul class="space-y-3 mb-6"><li class="flex justify-between text-sm border-b border-dotted border-gray-200 pb-1"><span class="font-semibold">Pacote P (200g)</span> <span class="text-natal-red font-bold">R$ 15</span></li><li class="flex justify-between text-sm"><span class="font-semibold">Pacote G (400g)</span> <span class="text-natal-red font-bold">R$ 25</span></li></ul>
+                        <button onclick="pedirWhatsapp('Pacote de Biscoitos')" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded-lg transition font-bold whatsapp-btn flex justify-center items-center gap-2"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 6.45 17.5 2 12.04 2ZM12.05 20.15C10.6 20.15 9.21 19.74 8.03 19.03L7.75 18.87L4.68 19.68L5.5 16.65L5.2 16.18C4.43 14.95 4.02 13.47 4.02 11.91C4.02 7.5 7.62 3.9 12.05 3.9C16.47 3.9 20.06 7.49 20.06 11.91C20.06 16.33 16.47 20.15 12.05 20.15ZM16.45 14.38C16.22 14.26 15.09 13.7 14.87 13.62C14.66 13.55 14.51 13.51 14.36 13.73C14.21 13.95 13.79 14.46 13.66 14.61C13.53 14.76 13.41 14.78 13.18 14.66C12.95 14.55 12.21 14.3 11.33 13.52C10.65 12.91 10.19 12.16 10.06 11.94C9.94 11.71 10.05 11.59 10.17 11.48C10.27 11.37 10.39 11.2 10.51 11.06C10.63 10.93 10.67 10.82 10.75 10.66C10.83 10.51 10.78 10.38 10.73 10.27C10.67 10.15 10.23 9.06 10.04 8.62C9.86 8.19 9.68 8.24 9.55 8.24L9.13 8.24C8.98 8.24 8.74 8.3 8.53 8.53C8.32 8.76 7.73 9.31 7.73 10.44C7.73 11.56 8.55 12.65 8.66 12.8C8.78 12.95 10.26 15.24 12.52 16.22C14.05 16.88 14.64 16.75 15.38 16.64C16.21 16.52 17.24 15.97 17.45 15.37C17.66 14.77 17.66 14.26 17.6 14.16C17.53 14.05 17.38 14 17.15 13.89L16.45 14.38Z"/></svg>Peça pelo WhatsApp</button>
+                    </div>
+                </div>
+
+                <!-- Card 4: Caixinhas de Biscoito -->
+                <div class="flex flex-col bg-white rounded-xl card-shadow overflow-hidden border border-orange-100">
+                    <div class="relative h-80 md:h-96 w-full bg-gray-100" id="carousel-biscoito-caixa">
+                        <div class="carousel-slide absolute inset-0 opacity-100"><img src="https://lh3.googleusercontent.com/d/1T06QiN-rmFrbb-B4fx4KrVZ9KLw5O8xX" class="w-full h-full object-cover" alt="Caixa 1"></div>
+                        <div class="carousel-slide absolute inset-0 opacity-0"><img src="https://lh3.googleusercontent.com/d/1BCVkOUcRLeXNRN7qap06rZFuqzsFKkel" class="w-full h-full object-cover" alt="Caixa 2"></div>
+                        <div class="carousel-slide absolute inset-0 opacity-0"><img src="https://lh3.googleusercontent.com/d/1fK4BABhpGHnONDwWTcvMuzTXVgCxWkaV" class="w-full h-full object-cover" alt="Caixa 3"></div>
+                        <button onclick="mudarSlide('carousel-biscoito-caixa', -1)" class="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-natal-red p-2 rounded-full shadow-lg z-10 transition"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg></button>
+                        <button onclick="mudarSlide('carousel-biscoito-caixa', 1)" class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-natal-red p-2 rounded-full shadow-lg z-10 transition"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg></button>
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <h4 class="font-serif text-xl text-natal-red font-bold mb-2">Caixinhas Especiais</h4>
+                        <p class="text-xs text-gray-500 mb-4 flex-1">Embalagens temáticas com visor.</p>
+                        <ul class="space-y-3 mb-6"><li class="flex justify-between text-sm border-b border-dotted border-gray-200 pb-1"><span class="font-semibold">Bola (150g)</span> <span class="text-natal-red font-bold">R$ 18</span></li><li class="flex justify-between text-sm"><span class="font-semibold">Caixa Visor (250g)</span> <span class="text-natal-red font-bold">R$ 25</span></li></ul>
+                        <button onclick="pedirWhatsapp('Caixa de Biscoitos')" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded-lg transition font-bold whatsapp-btn flex justify-center items-center gap-2"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 6.45 17.5 2 12.04 2ZM12.05 20.15C10.6 20.15 9.21 19.74 8.03 19.03L7.75 18.87L4.68 19.68L5.5 16.65L5.2 16.18C4.43 14.95 4.02 13.47 4.02 11.91C4.02 7.5 7.62 3.9 12.05 3.9C16.47 3.9 20.06 7.49 20.06 11.91C20.06 16.33 16.47 20.15 12.05 20.15ZM16.45 14.38C16.22 14.26 15.09 13.7 14.87 13.62C14.66 13.55 14.51 13.51 14.36 13.73C14.21 13.95 13.79 14.46 13.66 14.61C13.53 14.76 13.41 14.78 13.18 14.66C12.95 14.55 12.21 14.3 11.33 13.52C10.65 12.91 10.19 12.16 10.06 11.94C9.94 11.71 10.05 11.59 10.17 11.48C10.27 11.37 10.39 11.2 10.51 11.06C10.63 10.93 10.67 10.82 10.75 10.66C10.83 10.51 10.78 10.38 10.73 10.27C10.67 10.15 10.23 9.06 10.04 8.62C9.86 8.19 9.68 8.24 9.55 8.24L9.13 8.24C8.98 8.24 8.74 8.3 8.53 8.53C8.32 8.76 7.73 9.31 7.73 10.44C7.73 11.56 8.55 12.65 8.66 12.8C8.78 12.95 10.26 15.24 12.52 16.22C14.05 16.88 14.64 16.75 15.38 16.64C16.21 16.52 17.24 15.97 17.45 15.37C17.66 14.77 17.66 14.26 17.6 14.16C17.53 14.05 17.38 14 17.15 13.89L16.45 14.38Z"/></svg>Peça pelo WhatsApp</button>
+                    </div>
+                </div>
+             </div>
+        </div>
+
+        <!-- 3. SEÇÃO: BOLOS -->
+        <div id="bolos" class="section-anchor">
+            <div class="flex items-center gap-4 mb-8"><div class="h-px bg-natal-red flex-1 opacity-30"></div><h3 class="text-3xl font-serif text-natal-red font-bold text-center uppercase tracking-wider">Bolos Natalinos</h3><div class="h-px bg-natal-red flex-1 opacity-30"></div></div>
+            <div class="max-w-4xl mx-auto">
+                <!-- Card 5: Bolo Natalino -->
+                <div class="bg-white rounded-2xl card-shadow border border-orange-100 p-0 md:p-0 overflow-hidden flex flex-col md:flex-row">
+                    <div class="hidden md:block absolute top-0 right-0 w-24 h-24 bg-natal-red transform translate-x-12 -translate-y-12 rotate-45 z-10"></div>
+
+                    <!-- Carrossel de Imagens do Bolo -->
+                    <div class="w-full md:w-1/2 h-80 md:h-auto md:min-h-[400px] relative bg-gray-100" id="carousel-bolo">
+                        <div class="carousel-slide absolute inset-0 opacity-100"><img src="https://lh3.googleusercontent.com/d/1FhuduLDenUVCAcxHjV-k03fHt7RZkcpQ" class="w-full h-full object-cover" alt="Bolo 1"></div>
+                        <div class="carousel-slide absolute inset-0 opacity-0"><img src="https://lh3.googleusercontent.com/d/1rz7uTZLSALMNLZY3vr5cFz7KU7GgEcHA" class="w-full h-full object-cover" alt="Bolo 2"></div>
+                        <div class="carousel-slide absolute inset-0 opacity-0"><img src="https://lh3.googleusercontent.com/d/1kn3xawS1Lo5O4vqkZA0MoaWsMu0V4NSq" class="w-full h-full object-cover" alt="Bolo 3"></div>
+                         <button onclick="mudarSlide('carousel-bolo', -1)" class="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-natal-red p-2 rounded-full shadow-lg z-10 transition"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg></button>
+                        <button onclick="mudarSlide('carousel-bolo', 1)" class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-natal-red p-2 rounded-full shadow-lg z-10 transition"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg></button>
+                    </div>
+
+                    <div class="w-full md:w-1/2 p-8 flex flex-col justify-center">
+                        <h3 class="font-serif text-3xl text-natal-red font-bold mb-2">Bolo Natalino</h3>
+                        <p class="text-gray-600 mb-6 italic">A estrela da ceia. Massa rica e decorada.</p>
+                        <div class="bg-natal-bg p-6 rounded-xl mb-6 border border-natal-gold/20">
+                            <div class="flex justify-between items-center mb-4 border-b border-natal-gold/20 pb-2"><div><span class="font-bold block text-natal-red text-lg">Tamanho P (500g)</span><span class="text-xs text-gray-500 uppercase tracking-wide">Serve 4 a 6</span></div><span class="text-2xl font-serif font-bold text-natal-red">R$ 30</span></div>
+                            <div class="flex justify-between items-center"><div><span class="font-bold block text-natal-red text-lg">Tamanho G (1 Kg)</span><span class="text-xs text-gray-500 uppercase tracking-wide">Serve 8 a 12</span></div><span class="text-2xl font-serif font-bold text-natal-red">R$ 50</span></div>
+                        </div>
+                        <button onclick="pedirWhatsapp('Bolo Natalino')" class="w-full bg-green-600 hover:bg-green-700 text-white py-4 rounded-lg transition font-bold text-lg shadow-lg flex justify-center items-center gap-2"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 6.45 17.5 2 12.04 2ZM12.05 20.15C10.6 20.15 9.21 19.74 8.03 19.03L7.75 18.87L4.68 19.68L5.5 16.65L5.2 16.18C4.43 14.95 4.02 13.47 4.02 11.91C4.02 7.5 7.62 3.9 12.05 3.9C16.47 3.9 20.06 7.49 20.06 11.91C20.06 16.33 16.47 20.15 12.05 20.15ZM16.45 14.38C16.22 14.26 15.09 13.7 14.87 13.62C14.66 13.55 14.51 13.51 14.36 13.73C14.21 13.95 13.79 14.46 13.66 14.61C13.53 14.76 13.41 14.78 13.18 14.66C12.95 14.55 12.21 14.3 11.33 13.52C10.65 12.91 10.19 12.16 10.06 11.94C9.94 11.71 10.05 11.59 10.17 11.48C10.27 11.37 10.39 11.2 10.51 11.06C10.63 10.93 10.67 10.82 10.75 10.66C10.83 10.51 10.78 10.38 10.73 10.27C10.67 10.15 10.23 9.06 10.04 8.62C9.86 8.19 9.68 8.24 9.55 8.24L9.13 8.24C8.98 8.24 8.74 8.3 8.53 8.53C8.32 8.76 7.73 9.31 7.73 10.44C7.73 11.56 8.55 12.65 8.66 12.8C8.78 12.95 10.26 15.24 12.52 16.22C14.05 16.88 14.64 16.75 15.38 16.64C16.21 16.52 17.24 15.97 17.45 15.37C17.66 14.77 17.66 14.26 17.6 14.16C17.53 14.05 17.38 14 17.15 13.89L16.45 14.38Z"/></svg>Peça pelo WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. SEÇÃO: TRUFAS -->
+        <div id="trufas" class="section-anchor">
+            <div class="flex items-center gap-4 mb-8"><div class="h-px bg-natal-red flex-1 opacity-30"></div><h3 class="text-3xl font-serif text-natal-red font-bold text-center uppercase tracking-wider">Mini Trufas</h3><div class="h-px bg-natal-red flex-1 opacity-30"></div></div>
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-natal-red rounded-3xl card-shadow p-8 md:p-12 relative overflow-hidden text-white">
+                    <div class="absolute inset-0 opacity-10" style="background-image: url('https://www.transparenttextures.com/patterns/stardust.png');"></div>
+                    <div class="relative z-10 flex flex-col md:flex-row items-center gap-8 md:gap-12">
+
+                        <!-- Carrossel Circular Pequeno (Trufas) -->
+                        <div class="md:w-1/3 text-center relative group">
+                             <div class="inline-block p-2 bg-natal-gold rounded-full mb-4 shadow-xl relative w-64 h-64" id="carousel-trufas">
+                                <div class="carousel-slide absolute inset-0 opacity-100 transition-opacity duration-700"><img src="https://lh3.googleusercontent.com/d/19YOXaBiY6wl3A2AUz1fOCAAiauepXHR6" class="w-full h-full rounded-full border-4 border-white object-cover" alt="Trufa 1"></div>
+                                <div class="carousel-slide absolute inset-0 opacity-0 transition-opacity duration-700"><img src="https://lh3.googleusercontent.com/d/1Dnkexf1JT4ASYcj899XYRQsTb1haPQxF" class="w-full h-full rounded-full border-4 border-white object-cover" alt="Trufa 2"></div>
+                             </div>
+                             
+                             <!-- Botões de Navegação para Trufas -->
+                             <button onclick="mudarSlide('carousel-trufas', -1)" class="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-4 bg-white text-natal-red p-2 rounded-full shadow-lg hover:bg-natal-gold hover:text-white transition z-20"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg></button>
+                             <button onclick="mudarSlide('carousel-trufas', 1)" class="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-4 bg-white text-natal-red p-2 rounded-full shadow-lg hover:bg-natal-gold hover:text-white transition z-20"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg></button>
+                             
+                            <p class="font-serif italic text-natal-gold text-lg mt-2">"Pequenas doses de felicidade"</p>
+                        </div>
+
+                        <div class="md:w-2/3">
+                            <h3 class="font-serif text-3xl font-bold mb-4">Caixinhas de Trufas</h3>
+                            <p class="text-white/80 mb-6">Deliciosas trufas artesanais.</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                                <div class="bg-white/10 backdrop-blur-md rounded-lg p-4 border border-white/20 hover:bg-white/20 transition cursor-default"><span class="block text-xs uppercase tracking-widest text-natal-gold mb-1">Opção 1</span><div class="flex justify-between items-end"><span class="text-xl font-bold">Caixinha P (4 un)</span><span class="text-2xl font-serif">R$ 15</span></div></div>
+                                <div class="bg-white/10 backdrop-blur-md rounded-lg p-4 border border-white/20 hover:bg-white/20 transition cursor-default"><span class="block text-xs uppercase tracking-widest text-natal-gold mb-1">Opção 2</span><div class="flex justify-between items-end"><span class="text-xl font-bold">Caixinha G (6 un)</span><span class="text-2xl font-serif">R$ 20</span></div></div>
+                            </div>
+                            <button onclick="pedirWhatsapp('Mini Trufas')" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-bold transition shadow-lg flex justify-center items-center gap-2"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 6.45 17.5 2 12.04 2ZM12.05 20.15C10.6 20.15 9.21 19.74 8.03 19.03L7.75 18.87L4.68 19.68L5.5 16.65L5.2 16.18C4.43 14.95 4.02 13.47 4.02 11.91C4.02 7.5 7.62 3.9 12.05 3.9C16.47 3.9 20.06 7.49 20.06 11.91C20.06 16.33 16.47 20.15 12.05 20.15ZM16.45 14.38C16.22 14.26 15.09 13.7 14.87 13.62C14.66 13.55 14.51 13.51 14.36 13.73C14.21 13.95 13.79 14.46 13.66 14.61C13.53 14.76 13.41 14.78 13.18 14.66C12.95 14.55 12.21 14.3 11.33 13.52C10.65 12.91 10.19 12.16 10.06 11.94C9.94 11.71 10.05 11.59 10.17 11.48C10.27 11.37 10.39 11.2 10.51 11.06C10.63 10.93 10.67 10.82 10.75 10.66C10.83 10.51 10.78 10.38 10.73 10.27C10.67 10.15 10.23 9.06 10.04 8.62C9.86 8.19 9.68 8.24 9.55 8.24L9.13 8.24C8.98 8.24 8.74 8.3 8.53 8.53C8.32 8.76 7.73 9.31 7.73 10.44C7.73 11.56 8.55 12.65 8.66 12.8C8.78 12.95 10.26 15.24 12.52 16.22C14.05 16.88 14.64 16.75 15.38 16.64C16.21 16.52 17.24 15.97 17.45 15.37C17.66 14.77 17.66 14.26 17.6 14.16C17.53 14.05 17.38 14 17.15 13.89L16.45 14.38Z"/></svg>Peça pelo WhatsApp</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- =========================================
+         RODAPÉ
+    ========================================== -->
+    <footer class="bg-natal-text text-white py-12 mt-12 border-t-4 border-natal-gold">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="font-serif text-3xl text-natal-gold mb-4">Delícias & Afins</h2>
+            <p class="mb-8 text-gray-400 max-w-md mx-auto">Faça seu Natal mais doce e especial com nossos produtos artesanais. Encomendas limitadas!</p>
+
+            <!-- Links de Navegação Footer -->
+            <div class="flex justify-center gap-4 mb-10">
+                <a href="#panetones" class="text-gray-400 hover:text-white text-sm">Panetones</a>
+                <a href="#biscoitos" class="text-gray-400 hover:text-white text-sm">Biscoitos</a>
+                <a href="#bolos" class="text-gray-400 hover:text-white text-sm">Bolos</a>
+                <a href="#trufas" class="text-gray-400 hover:text-white text-sm">Trufas</a>
+            </div>
+
+            <button onclick="pedirWhatsapp('itens do catálogo')" class="inline-block bg-green-600 text-white px-8 py-3 rounded-full font-bold text-lg hover:bg-green-500 transition mb-8 shadow-lg hover:shadow-green-900/50 flex items-center gap-2 mx-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 6.45 17.5 2 12.04 2ZM12.05 20.15C10.6 20.15 9.21 19.74 8.03 19.03L7.75 18.87L4.68 19.68L5.5 16.65L5.2 16.18C4.43 14.95 4.02 13.47 4.02 11.91C4.02 7.5 7.62 3.9 12.05 3.9C16.47 3.9 20.06 7.49 20.06 11.91C20.06 16.33 16.47 20.15 12.05 20.15ZM16.45 14.38C16.22 14.26 15.09 13.7 14.87 13.62C14.66 13.55 14.51 13.51 14.36 13.73C14.21 13.95 13.79 14.46 13.66 14.61C13.53 14.76 13.41 14.78 13.18 14.66C12.95 14.55 12.21 14.3 11.33 13.52C10.65 12.91 10.19 12.16 10.06 11.94C9.94 11.71 10.05 11.59 10.17 11.48C10.27 11.37 10.39 11.2 10.51 11.06C10.63 10.93 10.67 10.82 10.75 10.66C10.83 10.51 10.78 10.38 10.73 10.27C10.67 10.15 10.23 9.06 10.04 8.62C9.86 8.19 9.68 8.24 9.55 8.24L9.13 8.24C8.98 8.24 8.74 8.3 8.53 8.53C8.32 8.76 7.73 9.31 7.73 10.44C7.73 11.56 8.55 12.65 8.66 12.8C8.78 12.95 10.26 15.24 12.52 16.22C14.05 16.88 14.64 16.75 15.38 16.64C16.21 16.52 17.24 15.97 17.45 15.37C17.66 14.77 17.66 14.26 17.6 14.16C17.53 14.05 17.38 14 17.15 13.89L16.45 14.38Z"/></svg>
+                Fazer Encomenda via WhatsApp
+            </button>
+
+            <div class="text-sm text-gray-600 border-t border-gray-800 pt-8">
+                <p>&copy; 2025 Delícias & Afins. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================
+         SCRIPTS E LÓGICA
+    ========================================== -->
+    <script>
+        // --- WHATSAPP ---
+        function pedirWhatsapp(produto) {
+            const numero = "5551991278482";
+            const mensagem = `Olá gostaria de encomendar ${produto}`;
+            const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+            window.open(url, '_blank');
+        }
+
+        // --- CARROSSEL ---
+        const carousels = {};
+
+        function initCarousel(id) {
+            const container = document.getElementById(id);
+            if(!container) return;
+
+            const slides = container.querySelectorAll('.carousel-slide');
+            carousels[id] = {
+                slides: slides,
+                current: 0,
+                count: slides.length,
+                interval: null
+            };
+            startAutoPlay(id);
+        }
+
+        function mudarSlide(id, direction) {
+            const car = carousels[id];
+            if(!car) return;
+
+            clearInterval(car.interval);
+
+            car.slides[car.current].classList.remove('opacity-100');
+            car.slides[car.current].classList.add('opacity-0');
+
+            car.current = (car.current + direction + car.count) % car.count;
+
+            car.slides[car.current].classList.remove('opacity-0');
+            car.slides[car.current].classList.add('opacity-100');
+
+            startAutoPlay(id);
+        }
+
+        function startAutoPlay(id) {
+            carousels[id].interval = setInterval(() => {
+                mudarSlide(id, 1);
+            }, 3000 + Math.random() * 2000);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initCarousel('carousel-panetone-trad');
+            initCarousel('carousel-panetone-truf');
+            initCarousel('carousel-biscoito-pacote');
+            initCarousel('carousel-biscoito-caixa');
+            initCarousel('carousel-bolo');
+            initCarousel('carousel-trufas');
+        });
+    </script>
+</body>
+</html>
